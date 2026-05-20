@@ -62,6 +62,6 @@ public class ProcesadorSolicitudes {
             );
         }
 
-        System.out.println("✅ Procesamiento batch finalizado.");
+        System.out.println(" Procesamiento batch finalizado.");
     }
 }
