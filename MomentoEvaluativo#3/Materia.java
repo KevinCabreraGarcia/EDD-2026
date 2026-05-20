@@ -87,43 +87,7 @@ public class Materia {
         inscritos.add(e);
         cuposDisponibles--;
     }
-     public void cancelarInscripcion(Estudiante est) {
+} 
 
-    inscritos.remove(est);
 
-    cuposDisponibles++;
 
-    System.out.println("Inscripción cancelada.");
-
-    if (!colaEspera.isEmpty()) {
-
-        Estudiante siguiente = colaEspera.poll();
-
-        try {
-            inscribirEstudiante(siguiente);
-
-            System.out.println(
-                " Cupo asignado automáticamente a "
-                + siguiente.getNombre()
-            );
-
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-    }
-}
-    // CANCELAR INSCRIPCIÓN
-    public void cancelarInscripcion(Estudiante e) {
-
-        if (inscritos.remove(e)) {
-            cuposDisponibles++;
-
-            // Si hay alguien en la cola de espera, entra automáticamente
-            if (!colaEspera.isEmpty()) {
-                Estudiante siguiente = colaEspera.poll();
-                inscritos.add(siguiente);
-                cuposDisponibles--;
-            }
-        }
-    }
-}

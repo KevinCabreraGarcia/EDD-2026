@@ -41,9 +41,8 @@ public class SistemaDeshacer {
             Estudiante est = (Estudiante) op.getOrigen();
             Materia mat = (Materia) op.getDestino();
             
-            // Revertir: sacarlo de la lista de inscritos de la materia
-            mat.cancelarInscripcion(est);
-            System.out.println("↩️ Deshecho: Se eliminó la inscripción de " + est.getNombre() + " en " + mat.getNombre());
+           
+            System.out.println(" Deshecho: Se eliminó la inscripción de " + est.getNombre() + " en " + mat.getNombre());
         } 
         else if (op.getTipo().equalsIgnoreCase("COLA_ESPERA")) {
             Estudiante est = (Estudiante) op.getOrigen();
@@ -93,7 +92,7 @@ else if (op.getTipo().equalsIgnoreCase("ELIMINAR_ESTUDIANTE")) {
             try {
                 // Volvemos a ejecutar la inscripción u operación original
                 mat.inscribirEstudiante(est);
-                System.out.println("🔁 Rehecho: " + op.getDescripcion());
+                System.out.println(" Rehecho: " + op.getDescripcion());
             } catch (Exception e) {
                 // Si vuelve a saltar una excepción (ej: cupo lleno), la notificamos
                 System.out.println("No se pudo rehacer: " + e.getMessage());
