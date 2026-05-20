@@ -165,7 +165,25 @@ public class Universidad {
             System.out.println("🏢 " + aula.getNombre() + " | Capacidad Máxima: " + aula.getCapacidad() + " personas.");
         }
     }
+public void eliminarEstudiante(String id) {
+    Estudiante est = indiceEstudiantes.remove(id);
 
+    if (est != null) {
+
+        Operacion op = new Operacion(
+            "ELIMINAR_ESTUDIANTE",
+            est,
+            null,
+            "Eliminación del estudiante " + est.getNombre()
+        );
+
+        sistemaDeshacer.registrarAccion(op);
+
+        System.out.println("🗑️ Estudiante eliminado correctamente.");
+    } else {
+        System.out.println("No existe estudiante con ese ID.");
+    }
+}
     // =========================================================================
     // 4. MAPA DEL CAMPUS (Manejo del Grafo)
     // =========================================================================

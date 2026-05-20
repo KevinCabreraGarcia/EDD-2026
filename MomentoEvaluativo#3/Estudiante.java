@@ -7,7 +7,29 @@ public class Estudiante extends Persona {
     private LinkedList<String> historialMaterias;
     // Estructura bidimensional: Matriz nativa para notas [10 Semestres][6 Materias por semestre]
     private double[][] notasPorSemestre;
+     public double calcularPromedioAcumulado() {
 
+    double suma = 0;
+    int cantidad = 0;
+
+    for (int i = 0; i < notasPorSemestre.length; i++) {
+
+        for (int j = 0; j < notasPorSemestre[i].length; j++) {
+
+            if (notasPorSemestre[i][j] != -1) {
+
+                suma += notasPorSemestre[i][j];
+                cantidad++;
+            }
+        }
+    }
+
+    if (cantidad == 0) {
+        return 0;
+    }
+
+    return suma / cantidad;
+}
     // Constructor completo
     public Estudiante(String id, String nombre, String email, int semestreActual) {
         // Invoca al constructor de la superclase abstracta Persona

@@ -49,11 +49,27 @@ public class SistemaDeshacer {
             Estudiante est = (Estudiante) op.getOrigen();
             Materia mat = (Materia) op.getDestino();
             
+            
             // Revertir: sacarlo de la cola de espera de la materia
             mat.getColaEspera().remove(est);
-            System.out.println("↩️ Deshecho: Se retiró a " + est.getNombre() + " de la cola de espera de " + mat.getNombre());
+            System.out.println("Deshecho: Se retiró a " + est.getNombre() + " de la cola de espera de " + mat.getNombre());
         }
+        else if (op.getTipo().equalsIgnoreCase("ELIMINAR_ESTUDIANTE")) {
 
+    Estudiante est = (Estudiante) op.getOrigen();
+
+    universidad.registrarEstudiante(est);
+
+    System.out.println("Deshecho: estudiante restaurado.");
+}
+else if (op.getTipo().equalsIgnoreCase("ELIMINAR_ESTUDIANTE")) {
+
+    Estudiante est = (Estudiante) op.getOrigen();
+
+    universidad.getIndiceEstudiantes().remove(est.getId());
+
+    System.out.println("Rehecho: estudiante eliminado nuevamente.");
+}
         // METODO 1: Enviamos la operación a la pila de rehacer para no perder el rastro
         historialRehacer.push(op);
     }

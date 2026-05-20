@@ -15,7 +15,7 @@ public class Aula {
         this.horarioDisponibilidad = new boolean[7][24];
         inicializarMatriz();
     }
-
+ 
     // Llena la matriz indicando que al principio todas las horas están libres 
     private void inicializarMatriz() {
         for (int i = 0; i < 7; i++) {
@@ -55,7 +55,14 @@ public class Aula {
 
         return false; // Ya estaba ocupado
     }
+    public void liberar(int dia, int hora, int duracion) {
 
+    for (int i = hora; i < hora + duracion; i++) {
+        horarioDisponibilidad[dia][i] = false;
+    }
+
+    System.out.println("Horario liberado.");
+}
     // Libera un horario previamente ocupado.
      
     public void liberarHorario(int dia, int hora) {

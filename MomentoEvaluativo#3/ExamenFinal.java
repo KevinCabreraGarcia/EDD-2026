@@ -1,35 +1,41 @@
 public class ExamenFinal extends Evaluacion {
-    
-    // Atributo específico opcional por si requiere una descripción o campo extra
-    private String observaciones;
 
-    // Constructor que invoca al de la clase padre (Evaluacion)
-    public ExamenFinal(double nota, double porcentaje) {
+    private boolean acumulativo;
+
+    // Constructor
+    public ExamenFinal(double nota, double porcentaje, boolean acumulativo) {
+
         super(nota, porcentaje);
-        this.observaciones = "Examen Final Regular";
+        this.acumulativo = acumulativo;
     }
 
-    // Constructor sobrecargado por si quieres añadirle observaciones
-    public ExamenFinal(double nota, double porcentaje, String observaciones) {
-        super(nota, porcentaje);
-        this.observaciones = observaciones;
+    // GETTERS Y SETTERS
+    public boolean isAcumulativo() {
+        return acumulativo;
     }
 
-    public String getObservaciones() {
-        return observaciones;
-    }
-
-    public void setObservaciones(String observaciones) {
-        this.observaciones = observaciones;
+    public void setAcumulativo(boolean acumulativo) {
+        this.acumulativo = acumulativo;
     }
 
     /**
-     * Implementación obligatoria del método abstracto de Evaluacion.
-     * Calcula el peso real de esta nota sobre la definitiva.
-     * Ejemplo: Si la nota es 4.0 y el porcentaje es 0.30 (30%), retornará 1.2
+     * Calcula la nota ponderada.
      */
     @Override
     public double calcularNotaPonderada() {
+
         return this.nota * this.porcentaje;
+    }
+
+    /**
+     * Mostrar información del examen final.
+     */
+    public void mostrarInformacion() {
+
+        System.out.println("===== EXAMEN FINAL =====");
+        System.out.println("Acumulativo: " + acumulativo);
+        System.out.println("Nota: " + nota);
+        System.out.println("Porcentaje: " + (porcentaje * 100) + "%");
+        System.out.println("Nota ponderada: " + calcularNotaPonderada());
     }
 }

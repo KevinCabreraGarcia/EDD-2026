@@ -87,7 +87,31 @@ public class Materia {
         inscritos.add(e);
         cuposDisponibles--;
     }
+     public void cancelarInscripcion(Estudiante est) {
 
+    inscritos.remove(est);
+
+    cuposDisponibles++;
+
+    System.out.println("Inscripción cancelada.");
+
+    if (!colaEspera.isEmpty()) {
+
+        Estudiante siguiente = colaEspera.poll();
+
+        try {
+            inscribirEstudiante(siguiente);
+
+            System.out.println(
+                " Cupo asignado automáticamente a "
+                + siguiente.getNombre()
+            );
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
     // CANCELAR INSCRIPCIÓN
     public void cancelarInscripcion(Estudiante e) {
 

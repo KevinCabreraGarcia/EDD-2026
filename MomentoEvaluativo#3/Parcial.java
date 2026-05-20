@@ -1,9 +1,10 @@
 public class Parcial extends Evaluacion {
-    
-    private int numeroParcial; 
 
-    // Constructor que invoca al de la clase padre (Evaluacion)
+    private int numeroParcial;
+
+    // Constructor
     public Parcial(double nota, double porcentaje, int numeroParcial) {
+
         super(nota, porcentaje);
         this.numeroParcial = numeroParcial;
     }
@@ -14,18 +15,30 @@ public class Parcial extends Evaluacion {
     }
 
     public void setNumeroParcial(int numeroParcial) {
+
         if (numeroParcial > 0) {
             this.numeroParcial = numeroParcial;
         }
     }
 
     /**
-     * Implementación obligatoria del método abstracto de Evaluacion.
-     * Multiplica la nota obtenida en este parcial por su peso correspondiente.
-     * Ejemplo: Nota 3.5 con un valor del 25% (0.25) retornará 0.875
+     * Calcula la nota ponderada.
      */
     @Override
     public double calcularNotaPonderada() {
+
         return this.nota * this.porcentaje;
+    }
+
+    /**
+     * Mostrar información del parcial.
+     */
+    public void mostrarInformacion() {
+
+        System.out.println("===== PARCIAL =====");
+        System.out.println("Número Parcial: " + numeroParcial);
+        System.out.println("Nota: " + nota);
+        System.out.println("Porcentaje: " + (porcentaje * 100) + "%");
+        System.out.println("Nota ponderada: " + calcularNotaPonderada());
     }
 }
